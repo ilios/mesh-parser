@@ -7,6 +7,7 @@ namespace Ilios\MeSH\Model;
 /**
  * Class Reference
  * @package Ilios\MeSH\Model
+ * @psalm-api
  */
 class Reference
 {

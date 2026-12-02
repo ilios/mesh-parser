@@ -23,6 +23,7 @@ use XMLReader;
  * @package Ilios\MeSH
  * @link https://www.nlm.nih.gov/databases/dtd/nlmdescriptorrecordset_20250101.dtd
  * @link https://www.nlm.nih.gov/databases/dtd/nlmdescriptorrecordset_20260101.dtd
+ * @psalm-api
  */
 class Parser
 {

@@ -7,6 +7,7 @@ namespace Ilios\MeSH\Model;
 /**
  * Class ConceptRelation
  * @package Ilios\MeSH\Model
+ * @psalm-api
  */
 class ConceptRelation
 {

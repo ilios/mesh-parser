@@ -7,6 +7,7 @@ namespace Ilios\MeSH\Model;
 /**
  * Trait Identifiable
  * @package Ilios\MeSH\Model
+ * @psalm-api
  */
 trait Identifiable
 {

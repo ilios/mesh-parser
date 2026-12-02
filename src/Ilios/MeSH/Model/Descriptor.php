@@ -9,6 +9,7 @@ use DateTime;
 /**
  * Class Descriptor
  * @package Ilios\MeSH\Model
+ * @psalm-api
  */
 class Descriptor extends Reference
 {

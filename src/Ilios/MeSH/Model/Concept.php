@@ -7,6 +7,7 @@ namespace Ilios\MeSH\Model;
 /**
  * Class Concept
  * @package Ilios\MeSH\Model
+ * @psalm-api
  */
 class Concept extends Reference
 {
