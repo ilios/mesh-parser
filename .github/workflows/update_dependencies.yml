@@ -6,42 +6,51 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 14 * * 1' # weekly, on Monday morning (UTC)
+    - cron: "15 14 * * 1" # weekly, on Monday morning (UTC)
 
 env:
   SLACK_WEBHOOK_URL: ${{ secrets.SLACK_ILIOS_DEPLOYMENT_WEBHOOK_URL }}
+  minimum_php_version: 8.4
 
 jobs:
   update:
     permissions:
       pull-requests: write
-    name: Tests
+    name: Update
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
-      - name: Use PHP 8.4
+      - name: Use PHP ${{ env.minimum_php_version }}
         uses: shivammathur/setup-php@v2
         with:
           coverage: none
-          php-version: 8.4
+          php-version: ${{ env.minimum_php_version }}
           extensions: apcu
       - name: install composer-lock-diff
         run: composer global require davidrjonas/composer-lock-diff
+      - name: Check Composer version
+        run: composer --version
       - name: update dependencies
         run: composer update
       - name: Prepare Messages
         id: vars
         run: |
           lockDiff="$(composer-lock-diff --md)"
-          # We have to manually escape new lines
-          lockDiff="${lockDiff//$'\n'/'%0A'}"
-          echo ::set-output name=pr_title::"Update Dependencies"
-          echo ::set-output name=commit_message::"Update Dependencies \
-          
-          
-          ${lockDiff}."
-          echo ::set-output name=pr_body::"${lockDiff}"
+          echo "pr_title=Update Dependencies" >> "$GITHUB_OUTPUT"
+          {
+            echo "commit_message<<EOF"
+            echo "Update Dependencies"
+            echo
+            echo "$lockDiff"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+          {
+            echo "pr_body<<EOF"
+            echo "$lockDiff"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8
         with:
@@ -53,7 +62,7 @@ jobs:
           committer: Zorgbort <info@iliosproject.org>
           author: Zorgbort <info@iliosproject.org>
           labels: dependencies
-      - uses: act10ns/slack@v2.2.0
+      - uses: act10ns/slack@v2.1.0
         with:
           status: ${{ job.status }}
           message: Update Dependency Job Failed {{ env.GITHUB_SERVER_URL }}/{{ env.GITHUB_REPOSITORY }}/actions/runs/{{ env.GITHUB_RUN_ID }}
