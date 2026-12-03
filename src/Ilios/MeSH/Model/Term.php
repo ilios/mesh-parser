@@ -9,6 +9,7 @@ use DateTime;
 /**
  * Class Term
  * @package Ilios\MeSH\Model
+ * @psalm-api
  */
 class Term extends Reference
 {

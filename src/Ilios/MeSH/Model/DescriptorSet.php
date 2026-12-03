@@ -7,6 +7,7 @@ namespace Ilios\MeSH\Model;
 /**
  * Class DescriptorSet
  * @package Ilios\MeSH\Model
+ * @psalm-api
  */
 class DescriptorSet
 {

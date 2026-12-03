@@ -7,6 +7,7 @@ namespace Ilios\MeSH\Model;
 /**
  * Class AllowableQualifier
  * @package Ilios\MeSH\Model
+ * @psalm-api
  */
 class AllowableQualifier
 {

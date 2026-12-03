@@ -37,7 +37,9 @@ jobs:
       run: bin/phpcs
     - name: static code analysis
       run: bin/phpstan
-
+    - name: psalm
+      run: |
+        bin/psalm --long-progress
   tests:
     name: PHPUnit Tests
     needs: code_style
@@ -65,7 +67,13 @@ jobs:
         path: build/coverage.xml
         overwrite: true
         retention-days: 1
-
+    - name: Psalm
+      run: |
+        bin/psalm --long-progress --taint-analysis --report=report.sarif
+    - name: Upload Psalm SARIF to GitHub Code Scanning
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: report.sarif
   sonarqube_scan:
     name: Scan with UCSF SonarQube
     runs-on: ubuntu-latest

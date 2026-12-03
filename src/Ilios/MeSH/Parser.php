@@ -23,69 +23,70 @@ use XMLReader;
  * @package Ilios\MeSH
  * @link https://www.nlm.nih.gov/databases/dtd/nlmdescriptorrecordset_20250101.dtd
  * @link https://www.nlm.nih.gov/databases/dtd/nlmdescriptorrecordset_20260101.dtd
+ * @psalm-api
  */
 class Parser
 {
     // Elements
-    public const ABBREVIATION = 'Abbreviation';
-    public const ALLOWABLE_QUALIFIER = 'AllowableQualifier';
-    public const ANNOTATION = 'Annotation';
-    public const CASN1_NAME = 'CASN1Name';
-    public const CONCEPT = 'Concept';
-    public const CONCEPT1_UI = 'Concept1UI';
-    public const CONCEPT2_UI = 'Concept2UI';
-    public const CONCEPT_NAME = 'ConceptName';
-    public const CONCEPT_RELATION = 'ConceptRelation';
-    public const CONCEPT_UI = 'ConceptUI';
-    public const CONSIDER_ALSO = 'ConsiderAlso';
-    public const DATE_CREATED = 'DateCreated';
-    public const DATE_ESTABLISHED = 'DateEstablished';
-    public const DATE_INTRODUCED = 'DateIntroduced';
-    public const DATE_REVISED = 'DateRevised';
-    public const DAY = 'Day';
-    public const DESCRIPTOR_NAME = 'DescriptorName';
-    public const DESCRIPTOR_RECORD = 'DescriptorRecord';
-    public const DESCRIPTOR_RECORD_SET = 'DescriptorRecordSet';
-    public const DESCRIPTOR_UI = 'DescriptorUI';
-    public const ECIN = 'ECIN';
-    public const ECOUT = 'ECOUT';
-    public const ENTRY_COMBINATION = 'EntryCombination';
-    public const ENTRY_VERSION = 'EntryVersion';
-    public const HISTORY_NOTE = 'HistoryNote';
-    public const LAST_UPDATED = 'LastUpdated';
-    public const MONTH = 'Month';
-    public const NLM_CLASSIFICATION_NUMBER = 'NLMClassificationNumber';
-    public const ONLINE_NOTE = 'OnlineNote';
-    public const PHARMACOLOGICAL_ACTION = 'PharmacologicalAction';
-    public const PREVIOUS_INDEXING = 'PreviousIndexing';
-    public const PUBLIC_MESH_NOTE = 'PublicMeSHNote';
-    public const QUALIFIER_NAME = 'QualifierName';
-    public const QUALIFIER_REFERRED_TO = 'QualifierReferredTo';
-    public const QUALIFIER_UI = 'QualifierUI';
-    public const REGISTRY_NUMBER = 'RegistryNumber';
-    public const RELATED_REGISTRY_NUMBER = 'RelatedRegistryNumber';
-    public const SCOPE_NOTE = 'ScopeNote';
-    public const SEE_RELATED_DESCRIPTOR = 'SeeRelatedDescriptor';
-    public const SORT_VERSION = 'SortVersion';
-    public const STRING = 'String';
-    public const TERM = 'Term';
-    public const TERM_NOTE = 'TermNote';
-    public const TERM_UI = 'TermUI';
-    public const THESAURUS_ID = 'ThesaurusID';
-    public const TRANSLATORS_ENGLISH_SCOPE_NOTE = 'TranslatorsEnglishScopeNote';
-    public const TRANSLATORS_SCOPE_NOTE = 'TranslatorsScopeNote';
-    public const TREE_NUMBER = 'TreeNumber';
-    public const YEAR = 'Year';
+    public const string ABBREVIATION = 'Abbreviation';
+    public const string ALLOWABLE_QUALIFIER = 'AllowableQualifier';
+    public const string ANNOTATION = 'Annotation';
+    public const string CASN1_NAME = 'CASN1Name';
+    public const string CONCEPT = 'Concept';
+    public const string CONCEPT1_UI = 'Concept1UI';
+    public const string CONCEPT2_UI = 'Concept2UI';
+    public const string CONCEPT_NAME = 'ConceptName';
+    public const string CONCEPT_RELATION = 'ConceptRelation';
+    public const string CONCEPT_UI = 'ConceptUI';
+    public const string CONSIDER_ALSO = 'ConsiderAlso';
+    public const string DATE_CREATED = 'DateCreated';
+    public const string DATE_ESTABLISHED = 'DateEstablished';
+    public const string DATE_INTRODUCED = 'DateIntroduced';
+    public const string DATE_REVISED = 'DateRevised';
+    public const string DAY = 'Day';
+    public const string DESCRIPTOR_NAME = 'DescriptorName';
+    public const string DESCRIPTOR_RECORD = 'DescriptorRecord';
+    public const string DESCRIPTOR_RECORD_SET = 'DescriptorRecordSet';
+    public const string DESCRIPTOR_UI = 'DescriptorUI';
+    public const string ECIN = 'ECIN';
+    public const string ECOUT = 'ECOUT';
+    public const string ENTRY_COMBINATION = 'EntryCombination';
+    public const string ENTRY_VERSION = 'EntryVersion';
+    public const string HISTORY_NOTE = 'HistoryNote';
+    public const string LAST_UPDATED = 'LastUpdated';
+    public const string MONTH = 'Month';
+    public const string NLM_CLASSIFICATION_NUMBER = 'NLMClassificationNumber';
+    public const string ONLINE_NOTE = 'OnlineNote';
+    public const string PHARMACOLOGICAL_ACTION = 'PharmacologicalAction';
+    public const string PREVIOUS_INDEXING = 'PreviousIndexing';
+    public const string PUBLIC_MESH_NOTE = 'PublicMeSHNote';
+    public const string QUALIFIER_NAME = 'QualifierName';
+    public const string QUALIFIER_REFERRED_TO = 'QualifierReferredTo';
+    public const string QUALIFIER_UI = 'QualifierUI';
+    public const string REGISTRY_NUMBER = 'RegistryNumber';
+    public const string RELATED_REGISTRY_NUMBER = 'RelatedRegistryNumber';
+    public const string SCOPE_NOTE = 'ScopeNote';
+    public const string SEE_RELATED_DESCRIPTOR = 'SeeRelatedDescriptor';
+    public const string SORT_VERSION = 'SortVersion';
+    public const string STRING = 'String';
+    public const string TERM = 'Term';
+    public const string TERM_NOTE = 'TermNote';
+    public const string TERM_UI = 'TermUI';
+    public const string THESAURUS_ID = 'ThesaurusID';
+    public const string TRANSLATORS_ENGLISH_SCOPE_NOTE = 'TranslatorsEnglishScopeNote';
+    public const string TRANSLATORS_SCOPE_NOTE = 'TranslatorsScopeNote';
+    public const string TREE_NUMBER = 'TreeNumber';
+    public const string YEAR = 'Year';
 
     // Attributes
-    public const CONCEPT_PREFERRED_TERM_YN = 'ConceptPreferredTermYN';
-    public const DESCRIPTOR_CLASS = 'DescriptorClass';
-    public const IS_PERMUTED_TERM_YN = 'IsPermutedTermYN';
-    public const LANGUAGE_CODE = 'LanguageCode';
-    public const LEXICAL_TAG = 'LexicalTag';
-    public const PREFERRED_CONCEPT_YN = 'PreferredConceptYN';
-    public const RECORD_PREFERRED_TERM_YN = 'RecordPreferredTermYN';
-    public const RELATION_NAME = 'RelationName';
+    public const string CONCEPT_PREFERRED_TERM_YN = 'ConceptPreferredTermYN';
+    public const string DESCRIPTOR_CLASS = 'DescriptorClass';
+    public const string IS_PERMUTED_TERM_YN = 'IsPermutedTermYN';
+    public const string LANGUAGE_CODE = 'LanguageCode';
+    public const string LEXICAL_TAG = 'LexicalTag';
+    public const string PREFERRED_CONCEPT_YN = 'PreferredConceptYN';
+    public const string RECORD_PREFERRED_TERM_YN = 'RecordPreferredTermYN';
+    public const string RELATION_NAME = 'RelationName';
     protected XMLReader $reader;
 
     /**
